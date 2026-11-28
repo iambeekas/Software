@@ -41,7 +41,7 @@ jobs:
           cache-dependency-path: lekha3/office/package-lock.json
 
       - name: Install dependencies
-        run: npm ci
+        run: npm install --no-audit --no-fund
 
       # The project's postinstall builds better-sqlite3 for Electron.
       # Rebuild for the Node.js ABI to run the existing Node test suite.
