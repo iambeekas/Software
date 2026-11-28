@@ -2,8 +2,69 @@
   "name": "lekha-office",
   "version": "3.0.0",
   "description": "Lekha Accounting – office edition. IFRS double-entry accounting for Nepal, data kept on your own PC.",
-  "main": "src/server.js",
-  "scripts": { "start": "node src/server.js", "test": "node --test test/*.test.js" },
-  "engines": { "node": ">=20" },
-  "dependencies": { "better-sqlite3": "^11.7.0", "express": "^4.21.2", "nodemailer": "^6.9.16", "qrcode": "^1.5.4" }
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js",
+    "electron:dev": "electron .",
+    "postinstall": "electron-builder install-app-deps",
+    "build:win": "electron-builder --win nsis"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.7.0",
+    "express": "^4.21.2",
+    "nodemailer": "^6.9.16",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "np.bikas.lekha",
+    "productName": "Lekha Accounting",
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      "src/**/*",
+      "public/**/*",
+      "lekha.config.example",
+      "package.json",
+      "!**/*.map",
+      "!**/test/**",
+      "!**/data/**",
+      "!**/backups/**"
+    ],
+    "asarUnpack": [
+      "**/node_modules/better-sqlite3/**/*"
+    ],
+    "npmRebuild": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Lekha-Accounting-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Lekha Accounting",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false
+    }
+  }
 }
