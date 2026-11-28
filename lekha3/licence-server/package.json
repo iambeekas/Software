@@ -1,0 +1,8 @@
+{
+  "name": "lekha-licence-server",
+  "version": "1.0.0",
+  "description": "Licence server for Lekha office installations. Holds no accounting data.",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "keygen": "node keygen.js" },
+  "dependencies": { "better-sqlite3": "^11.7.0", "express": "^4.21.2", "nodemailer": "^6.9.16" }
+}

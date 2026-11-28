@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a0f35">
+<title>Lekha Accounting</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect x='3' y='4' width='26' height='27' rx='3' fill='%232a0f35'/%3E%3Crect x='3' y='4' width='6' height='27' rx='2' fill='%23e0559a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/css/app.css">
+<link rel="stylesheet" href="/css/v3.css">
+</head>
+<body>
+<div id="screen" hidden></div>
+<div class="app" id="app" hidden>
+  <nav class="side" id="side" aria-label="Main menu">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="4" width="26" height="27" rx="3" fill="#fff"/><rect x="3" y="4" width="6" height="27" rx="2" fill="#e0559a"/><path d="M13 12h12M13 17h12M13 22h8" stroke="#2a0f35" stroke-width="2" stroke-linecap="round"/></svg>
+      <div><b>Lekha</b><small>IFRS accounting · Nepal</small></div>
+    </div>
+    <div id="nav"></div>
+  </nav>
+  <div class="main">
+    <header class="top">
+      <button class="btn burger" id="burger" aria-label="Open menu">☰</button>
+      <button class="co" id="coSwitch" title="Change company"><b id="coName"></b><span id="coMeta"></span></button>
+      <div class="search"><input id="gsearch" type="search" placeholder="Find a document, party or item" aria-label="Search" autocomplete="off"><div class="sres" id="sres" hidden></div></div>
+      <button class="btn" id="helpBtn" title="Help (F1)">Help</button>
+      <div class="umenu"><button class="btn" id="umBtn" aria-haspopup="true"><span id="umName"></span> <span class="av">▾</span></button>
+        <div class="menu" id="umMenu" hidden></div></div>
+    </header>
+    <div id="lic" class="licbar" hidden></div>
+    <main class="view" id="view" tabindex="-1"></main>
+  </div>
+</div>
+<div id="modals"></div>
+<div class="toast" id="toast" role="status" hidden></div>
+<div id="help" hidden></div>
+<script src="/js/bs.js"></script>
+<script src="/js/core.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/shell.js"></script>
+<script src="/js/docs.js"></script>
+<script src="/js/masters.js"></script>
+<script src="/js/reports.js"></script>
+<script src="/js/control.js"></script>
+<script src="/js/help.js"></script>
+<script src="/js/start.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lekha · Licence admin</title><link rel="stylesheet" href="admin.css"></head>
+<body><header><b>Lekha</b> licence admin <span id="who"></span><button id="out" hidden>Sign out</button></header>
+<main id="main"><section class="card" id="login"><h2>Sign in</h2><p>Enter your administrator email. A 6-digit code will be sent to it.</p>
+<input id="em" type="email" placeholder="you@example.com"><button id="send">Send code</button>
+<div id="step2" hidden><input id="code" inputmode="numeric" maxlength="6" placeholder="6-digit code"><button id="ver">Sign in</button></div><p id="msg" class="msg"></p></section>
+<div id="app" hidden>
+<section class="card"><h2>New sign-ups</h2><div class="row"><label>Mode <select id="s_mode"><option value="trial">Start a free trial automatically</option><option value="approval">Wait for my approval</option></select></label>
+<label>Trial days <input id="s_trial" type="number"></label><label>Companies <input id="s_mc" type="number"></label><label>Users <input id="s_mu" type="number"></label><label>Installations <input id="s_mi" type="number"></label><label>Offline grace days <input id="s_g" type="number"></label><button id="saveS">Save</button></div><p id="mailst" class="hint"></p></section>
+<section class="card"><h2>Customers <input id="q" placeholder="Search email or name"></h2><div class="tw"><table><thead><tr><th>Customer</th><th>Status</th><th>Plan</th><th>Expires</th><th>Companies</th><th>Users</th><th>Installs</th><th>Grace</th><th>Last seen</th><th></th></tr></thead><tbody id="cust"></tbody></table></div></section>
+<section class="card"><h2>Installations</h2><div class="tw"><table><thead><tr><th>Customer</th><th>Device</th><th>Activated</th><th>Last seen</th><th></th></tr></thead><tbody id="inst"></tbody></table></div></section>
+<section class="card"><h2>Activity</h2><div class="tw"><table><thead><tr><th>When</th><th>Who</th><th>What</th><th>Detail</th></tr></thead><tbody id="log"></tbody></table></div></section>
+</div></main><script src="admin.js"></script></body></html>

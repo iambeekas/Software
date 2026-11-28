@@ -1,0 +1,4 @@
+# Copy to lekha.config and edit if needed
+PORT=8080
+# DATA_DIR=D:\LekhaData
+LICENCE_SERVER=https://licence.your-domain.com

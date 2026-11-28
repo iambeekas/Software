@@ -1,0 +1,24 @@
+const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+async function api(u, b) { const r = await fetch(u, b === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Lekha': '1' }, body: JSON.stringify(b) }); const j = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(new Error(j.error || r.statusText), { status: r.status }); return j; }
+let D;
+$('#send').onclick = async () => { try { const r = await api('/api/admin/login', { email: $('#em').value }); $('#step2').hidden = false; $('#msg').textContent = r.devCode ? 'Email is not configured. Code: ' + r.devCode : 'Code sent. Check your inbox.'; } catch (e) { $('#msg').textContent = e.message; } };
+$('#ver').onclick = async () => { try { await api('/api/admin/verify', { email: $('#em').value, code: $('#code').value }); load(); } catch (e) { $('#msg').textContent = e.message; } };
+$('#out').onclick = async () => { await api('/api/admin/logout', {}); location.reload(); };
+$('#q').oninput = () => draw();
+$('#saveS').onclick = async () => { await api('/api/admin/settings', { signupMode: $('#s_mode').value, trialDays: $('#s_trial').value, maxCompanies: $('#s_mc').value, maxUsers: $('#s_mu').value, maxInstalls: $('#s_mi').value, graceDays: $('#s_g').value }); load(); };
+async function load() { try { D = await api('/api/admin/data'); } catch (e) { if (e.status === 401) return; throw e; } $('#login').hidden = true; $('#app').hidden = false; $('#out').hidden = false;
+  const S = D.settings; $('#s_mode').value = S.signupMode; $('#s_trial').value = S.trialDays; $('#s_mc').value = S.maxCompanies; $('#s_mu').value = S.maxUsers; $('#s_mi').value = S.maxInstalls; $('#s_g').value = S.graceDays;
+  $('#mailst').textContent = D.mail ? 'Email is configured: codes are emailed to customers.' : 'Email is NOT configured (set SMTP_USER and SMTP_PASS in .env). Codes are printed in the server window.'; draw(); }
+function draw() { const q = $('#q').value.toLowerCase(), t = new Date().toISOString().slice(0, 10);
+  $('#cust').innerHTML = D.customers.filter(c => !q || (c.email + ' ' + c.name).toLowerCase().includes(q)).map(c => `<tr data-id="${c.id}"><td><b>${esc(c.name)}</b><br><small>${esc(c.email)}</small></td>
+  <td><select data-k="status">${['active', 'pending', 'blocked'].map(s => `<option ${s === c.status ? 'selected' : ''}>${s}</option>`).join('')}</select>${c.expires && c.expires < t ? '<br><small class="st-blocked">expired</small>' : ''}</td>
+  <td><input data-k="plan" value="${esc(c.plan)}"></td><td><input data-k="expires" type="date" value="${esc(c.expires || '')}" style="width:140px"><br><button class="sec" data-ext="365">+1 year</button> <button class="sec" data-ext="30">+30 d</button></td>
+  <td><input data-k="max_companies" type="number" value="${c.max_companies}"></td><td><input data-k="max_users" type="number" value="${c.max_users}"></td><td><input data-k="max_installs" type="number" value="${c.max_installs}"> <small>(${c.installs} used)</small></td><td><input data-k="grace_days" type="number" value="${c.grace_days}"></td>
+  <td><small>${esc((c.last_seen || '').replace('T', ' ').slice(0, 16))}</small></td><td><button data-save>Save</button></td></tr>`).join('') || '<tr><td colspan="10">No customers yet.</td></tr>';
+  $('#inst').innerHTML = D.installs.map(i => `<tr><td>${esc(i.email)}</td><td>${esc(i.device)}<br><small>${esc(i.iid)}</small></td><td>${esc(i.created.slice(0, 10))}</td><td>${esc((i.last_seen || '').replace('T', ' ').slice(0, 16))}</td><td><button class="${i.revoked ? 'sec' : 'bad'}" data-iid="${esc(i.iid)}" data-rev="${i.revoked ? 0 : 1}">${i.revoked ? 'Reactivate' : 'Deactivate'}</button></td></tr>`).join('') || '<tr><td colspan="5">None.</td></tr>';
+  $('#log').innerHTML = D.log.map(l => `<tr><td>${esc(l.at.replace('T', ' ').slice(0, 16))}</td><td>${esc(l.who)}</td><td>${esc(l.action)}</td><td><small>${esc(l.detail || '')}</small></td></tr>`).join(''); }
+document.addEventListener('click', async e => { const b = e.target.closest('button'); if (!b) return; const tr = b.closest('tr');
+  if (b.dataset.ext) { const i = tr.querySelector('[data-k=expires]'); const base = i.value && i.value > new Date().toISOString().slice(0, 10) ? i.value : new Date().toISOString().slice(0, 10); const d = new Date(base + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + +b.dataset.ext); i.value = d.toISOString().slice(0, 10); }
+  if (b.dataset.save !== undefined) { const body = { notify: true }; tr.querySelectorAll('[data-k]').forEach(i => body[i.dataset.k] = i.value); try { await api('/api/admin/customers/' + tr.dataset.id, body); load(); } catch (x) { alert(x.message); } }
+  if (b.dataset.iid) { await api('/api/admin/installs/' + encodeURIComponent(b.dataset.iid), { revoked: b.dataset.rev === '1' }); load(); } });
+load();
