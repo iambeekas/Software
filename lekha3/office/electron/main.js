@@ -6,6 +6,7 @@ const path = require('node:path');
 const os = require('node:os');
 
 app.setName('Lekha Accounting');
+app.setPath('userData', path.join(app.getPath('appData'), 'Lekha Accounting'));
 
 let server;
 let serverModule;
