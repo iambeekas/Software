@@ -83,3 +83,17 @@ Allow inbound TCP port 8080 on **Private** networks in Windows Defender Firewall
 - Close Lekha normally so SQLite databases can shut down cleanly.
 - Test licensing connectivity, backup/restore, and LAN access in the target environment before rollout.
 - The installer is unsigned unless a Windows code-signing certificate is configured separately; Windows may show a publisher warning.
+
+## Build the Windows installer on GitHub (no local C++ tools required)
+
+The repository includes a GitHub Actions workflow at `.github/workflows/lekha-windows-build.yml`. It runs on pushes to the Electron feature branch, pull requests targeting `main`, and manual dispatch.
+
+To use it:
+
+1. Open the repository's **Actions** tab on GitHub.
+2. Select **Build Lekha Windows installer**.
+3. Open the latest successful run for the Electron branch or pull request.
+4. Under **Artifacts**, download `Lekha-Accounting-Windows-Installer`.
+5. Extract the artifact ZIP to obtain `Lekha-Accounting-Setup-3.0.0.exe`.
+
+The Windows GitHub-hosted runner provides the C++ build environment needed by `better-sqlite3`. The workflow runs the existing Node test suite, rebuilds the native module for Electron, builds the NSIS installer, and uploads the installer as a 14-day artifact. A successful workflow build does not replace testing the installed application on the target Windows PC.
